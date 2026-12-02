@@ -75,7 +75,7 @@ $navCurrent = static fn(string $page): string =>
                     </div>
                 <?php else: ?>
                     <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
-                        <span class="navbar-text text-white">
+                        <span class="navbar-text">
                             <?= htmlspecialchars($currentUser['name'], ENT_QUOTES, 'UTF-8') ?>
                             (<?= htmlspecialchars(role_label($currentUser['role']), ENT_QUOTES, 'UTF-8') ?>)
                         </span>

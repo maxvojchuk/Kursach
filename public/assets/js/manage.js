@@ -103,14 +103,19 @@
     function renderTable() {
         const definition = definitions[entitySelect.value];
         const headerRow = document.createElement('tr');
-        for (const [, label] of definition.columns) {
+        for (const [key, label] of definition.columns) {
             const cell = document.createElement('th');
             cell.scope = 'col';
+            cell.dataset.label = label;
+            if (['barcode', 'tax_number', 'email', 'phone'].includes(key)) {
+                cell.dataset.secondary = 'true';
+            }
             cell.textContent = label;
             headerRow.append(cell);
         }
         const actionHeading = document.createElement('th');
         actionHeading.scope = 'col';
+        actionHeading.dataset.label = 'Дії';
         actionHeading.textContent = 'Дії';
         headerRow.append(actionHeading);
         head.replaceChildren(headerRow);
@@ -129,13 +134,18 @@
 
         for (const record of rows) {
             const row = document.createElement('tr');
-            for (const [key] of definition.columns) {
+            for (const [key, label] of definition.columns) {
                 const cell = document.createElement('td');
+                cell.dataset.label = label;
+                if (['barcode', 'tax_number', 'email', 'phone'].includes(key)) {
+                    cell.dataset.secondary = 'true';
+                }
                 cell.textContent = displayValue(entitySelect.value, record, key);
                 row.append(cell);
             }
 
             const actions = document.createElement('td');
+            actions.dataset.label = 'Дії';
             actions.className = 'text-nowrap';
             const editButton = document.createElement('button');
             editButton.type = 'button';

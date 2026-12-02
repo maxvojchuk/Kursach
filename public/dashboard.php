@@ -67,7 +67,7 @@ require __DIR__ . '/includes/header.php';
                     <thead>
                         <tr>
                             <th scope="col">Товар</th>
-                            <th scope="col">Штрихкод</th>
+                            <th scope="col" data-secondary="true">Штрихкод</th>
                             <th scope="col">Залишок</th>
                             <th scope="col">Мінімальний залишок</th>
                         </tr>

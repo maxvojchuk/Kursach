@@ -25,7 +25,7 @@ require __DIR__ . '/includes/header.php';
                     <th scope="col">Статус</th>
                     <th scope="col">Позицій</th>
                     <th scope="col">Сума</th>
-                    <th scope="col">Видаткова накладна</th>
+                    <th scope="col" data-secondary="true">Видаткова накладна</th>
                     <th scope="col">Дії</th>
                 </tr>
             </thead>

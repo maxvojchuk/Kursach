@@ -23,10 +23,10 @@ require __DIR__ . '/includes/header.php';
                     <thead>
                         <tr>
                             <th scope="col">Користувач</th>
-                            <th scope="col">Email</th>
+                            <th scope="col" data-secondary="true">Email</th>
                             <th scope="col">Роль</th>
                             <th scope="col">Стан</th>
-                            <th scope="col">Створено</th>
+                            <th scope="col" data-secondary="true">Створено</th>
                             <th scope="col">Дія</th>
                         </tr>
                     </thead>
@@ -50,9 +50,9 @@ require __DIR__ . '/includes/header.php';
                             <th scope="col">Користувач</th>
                             <th scope="col">Дія</th>
                             <th scope="col">Об’єкт</th>
-                            <th scope="col">ID</th>
+                            <th scope="col" data-secondary="true">ID</th>
                             <th scope="col">Деталі</th>
-                            <th scope="col">IP</th>
+                            <th scope="col" data-secondary="true">IP</th>
                         </tr>
                     </thead>
                     <tbody id="admin-audit-list"></tbody>

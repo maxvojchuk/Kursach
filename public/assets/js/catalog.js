@@ -39,7 +39,8 @@
 
         for (const item of items) {
             const column = element('div', 'col');
-            const card = element('article', 'card h-100 shadow-sm');
+            column.dataset.label = 'Товар';
+            const card = element('article', 'card h-100');
             const body = element('div', 'card-body d-flex flex-column');
             body.append(element('div', 'small text-muted mb-2', item.category_name));
 

@@ -40,15 +40,16 @@
 
     function statusLabel(status) {
         return {
-            draft: ['Чернетка', 'secondary'],
-            posted: ['Проведено', 'success'],
-            cancelled: ['Скасовано', 'danger']
-        }[status] || [status, 'secondary'];
+            draft: 'Чернетка',
+            posted: 'Проведено',
+            cancelled: 'Скасовано'
+        }[status] || status;
     }
 
-    function cell(row, text) {
+    function cell(row, text, label) {
         const td = document.createElement('td');
         td.textContent = text || '—';
+        if (label) td.dataset.label = label;
         row.append(td);
         return td;
     }
@@ -68,20 +69,23 @@
 
             for (const item of data.items) {
                 const row = document.createElement('tr');
-                cell(row, item.document_number);
-                cell(row, documentType(item.type));
+                cell(row, item.document_number, 'Номер');
+                cell(row, documentType(item.type), 'Тип');
                 const status = statusLabel(item.status);
                 const statusCell = document.createElement('td');
+                statusCell.dataset.label = 'Статус';
                 const badge = document.createElement('span');
-                badge.className = `badge text-bg-${status[1]}`;
-                badge.textContent = status[0];
+                badge.className = `badge status-badge status-${item.status}`;
+                badge.textContent = status;
                 statusCell.append(badge);
                 row.append(statusCell);
-                cell(row, item.counterparty_name);
-                cell(row, item.created_at);
-                cell(row, item.creator_name);
+                cell(row, item.counterparty_name, 'Контрагент');
+                cell(row, item.created_at, 'Створено');
+                const creatorCell = cell(row, item.creator_name, 'Автор');
+                creatorCell.dataset.secondary = 'true';
 
                 const actions = document.createElement('td');
+                actions.dataset.label = 'Дії';
                 actions.className = 'text-nowrap';
                 const printLink = document.createElement('a');
                 printLink.className = 'btn btn-sm btn-outline-dark me-1 mb-1';

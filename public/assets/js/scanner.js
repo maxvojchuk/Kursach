@@ -55,14 +55,17 @@
         for (const product of products) {
             const row = document.createElement('tr');
             const name = document.createElement('td');
+            name.dataset.label = 'Товар';
             name.textContent = `${product.name} (${product.unit})`;
             row.append(name);
 
             const barcode = document.createElement('td');
+            barcode.dataset.label = 'Штрихкод';
             barcode.textContent = product.barcode;
             row.append(barcode);
 
             const quantityCell = document.createElement('td');
+            quantityCell.dataset.label = 'Кількість';
             const quantity = document.createElement('input');
             quantity.className = 'form-control scanner-quantity';
             quantity.type = 'number';
@@ -83,6 +86,7 @@
             row.append(quantityCell);
 
             const actionCell = document.createElement('td');
+            actionCell.dataset.label = 'Дії';
             const remove = document.createElement('button');
             remove.className = 'btn btn-sm btn-outline-danger';
             remove.type = 'button';

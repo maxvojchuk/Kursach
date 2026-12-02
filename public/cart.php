@@ -56,9 +56,11 @@ require __DIR__ . '/includes/header.php';
                     <label class="form-label" for="order-note">Примітка</label>
                     <textarea class="form-control" id="order-note" name="note" rows="2" maxlength="2000"></textarea>
                 </div>
-                <button class="btn btn-success" id="checkout-submit" type="submit" disabled>
-                    Оформити замовлення
-                </button>
+                <div class="checkout-action-panel">
+                    <button class="btn btn-success" id="checkout-submit" type="submit" disabled>
+                        Оформити замовлення
+                    </button>
+                </div>
             </form>
         </div>
     </section>

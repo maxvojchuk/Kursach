@@ -52,6 +52,7 @@
         for (const item of cartItems) {
             const row = document.createElement('tr');
             const nameCell = document.createElement('td');
+            nameCell.dataset.label = 'Товар';
             const name = document.createElement('div');
             name.className = 'fw-semibold';
             name.textContent = item.name;
@@ -70,15 +71,18 @@
             const lineTotal = price * quantity;
             totalValue += lineTotal;
             const priceCell = document.createElement('td');
+            priceCell.dataset.label = 'Ціна';
             priceCell.textContent = money(price);
             row.append(priceCell);
 
             const stockCell = document.createElement('td');
+            stockCell.dataset.label = 'Залишок';
             stockCell.className = item.available ? 'text-success' : 'text-danger';
             stockCell.textContent = `${available} ${item.unit}`;
             row.append(stockCell);
 
             const quantityCell = document.createElement('td');
+            quantityCell.dataset.label = 'Кількість';
             const quantityInput = document.createElement('input');
             quantityInput.className = 'form-control cart-quantity';
             quantityInput.type = 'number';
@@ -92,10 +96,12 @@
             row.append(quantityCell);
 
             const totalCell = document.createElement('td');
+            totalCell.dataset.label = 'Сума';
             totalCell.textContent = money(lineTotal);
             row.append(totalCell);
 
             const actionCell = document.createElement('td');
+            actionCell.dataset.label = 'Дії';
             const remove = document.createElement('button');
             remove.className = 'btn btn-sm btn-outline-danger';
             remove.type = 'button';

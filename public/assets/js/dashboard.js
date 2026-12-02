@@ -21,6 +21,7 @@
         if (items.length === 0) {
             const row = document.createElement('tr');
             const cell = document.createElement('td');
+            cell.dataset.label = 'Товари';
             cell.colSpan = 4;
             cell.className = 'text-center text-muted py-3';
             cell.textContent = 'Активних товарів із малим залишком немає.';
@@ -31,13 +32,15 @@
 
         for (const item of items) {
             const row = document.createElement('tr');
-            for (const value of [
-                `${item.name} (${item.unit})`,
-                item.barcode,
-                formatQuantity(item.quantity),
-                formatQuantity(item.min_stock)
+            for (const [label, value] of [
+                ['Товар', `${item.name} (${item.unit})`],
+                ['Штрихкод', item.barcode],
+                ['Залишок', formatQuantity(item.quantity)],
+                ['Мінімум', formatQuantity(item.min_stock)]
             ]) {
                 const cell = document.createElement('td');
+                cell.dataset.label = label;
+                if (label === 'Штрихкод') cell.dataset.secondary = 'true';
                 cell.textContent = value;
                 row.append(cell);
             }
@@ -58,7 +61,7 @@
                 datasets: [{
                     label: 'Залишок',
                     data: categoryItems.map((item) => Number(item.quantity)),
-                    backgroundColor: '#0d6efd'
+                    backgroundColor: '#2F5D8A'
                 }]
             },
             options: {
@@ -76,15 +79,15 @@
                     {
                         label: 'Прихід',
                         data: data.movements.map((item) => Number(item.receipt)),
-                        borderColor: '#198754',
-                        backgroundColor: '#198754',
+                        borderColor: '#2F6F4F',
+                        backgroundColor: '#2F6F4F',
                         tension: 0.2
                     },
                     {
                         label: 'Видаток',
                         data: data.movements.map((item) => Number(item.issue)),
-                        borderColor: '#dc3545',
-                        backgroundColor: '#dc3545',
+                        borderColor: '#A32A2A',
+                        backgroundColor: '#A32A2A',
                         tension: 0.2
                     }
                 ]
@@ -103,7 +106,7 @@
                 datasets: [{
                     label: 'Видаток за 30 днів',
                     data: data.top_products.map((item) => Number(item.quantity)),
-                    backgroundColor: '#6f42c1'
+                    backgroundColor: '#C2410C'
                 }]
             },
             options: {

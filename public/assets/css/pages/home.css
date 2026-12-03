@@ -1,0 +1,8 @@
+/* Home page hero panel. Depends on color, radius, and shadow tokens. */
+
+.home-hero {
+    border: 1px solid var(--steel-200);
+    border-radius: var(--radius-xl);
+    background: var(--concrete);
+    box-shadow: var(--shadow-sm);
+}

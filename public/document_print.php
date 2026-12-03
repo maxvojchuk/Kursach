@@ -52,6 +52,7 @@ try {
 }
 
 $pageTitle = 'Накладна ' . $document['document_number'];
+$pageStyles = ['assets/css/pages/document-print.css'];
 $pageBodyClass = 'document-print';
 $pageScript = 'assets/js/document_print.js';
 require __DIR__ . '/includes/header.php';

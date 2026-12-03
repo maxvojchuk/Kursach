@@ -44,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'Реєстрація — система складу';
+$pageStyles = ['assets/css/pages/auth.css'];
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="card auth-card">

@@ -1,0 +1,6 @@
+/* Login and registration page sizing. Depends on spacing tokens and cards. */
+
+.auth-card {
+    max-width: 34rem;
+    margin-inline: auto;
+}

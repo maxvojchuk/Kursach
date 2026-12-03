@@ -1,0 +1,47 @@
+/* Cart checkout action layout. Depends on color, radius, shadow, and spacing tokens. */
+
+.checkout-action-panel {
+    position: sticky;
+    bottom: var(--space-0);
+    z-index: var(--z-sticky-action);
+    margin-inline: var(--space-negative-4);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--steel-200);
+    border-radius: var(--radius-sticky) var(--radius-sticky) var(--radius-none) var(--radius-none);
+    background: var(--paper);
+    box-shadow: var(--shadow-sticky);
+}
+
+.cart-page {
+    padding-bottom: var(--space-12);
+}
+
+.checkout-action-panel .btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: var(--radius-pill);
+}
+
+@media (min-width: 768px) {
+    .checkout-action-panel {
+        position: static;
+        bottom: auto;
+        z-index: auto;
+        margin-inline: var(--space-0);
+        padding: var(--space-0);
+        border: 0;
+        border-radius: var(--radius-none);
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .cart-page {
+        padding-bottom: var(--space-0);
+    }
+
+    .checkout-action-panel .btn {
+        width: auto;
+        min-height: 44px;
+        border-radius: var(--radius-md);
+    }
+}

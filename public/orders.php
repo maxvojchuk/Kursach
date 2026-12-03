@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/auth.php';
 
 $currentUser = current_user();
 $pageTitle = 'Замовлення — система складу';
+$pageStyles = [];
 $pageScript = 'assets/js/orders.js';
 $csrfToken = csrf_token();
 require __DIR__ . '/includes/header.php';

@@ -1,0 +1,21 @@
+/* Printed shipment signature area. Depends on color and spacing tokens. */
+
+.document-signatures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+.signature-line {
+    display: inline-block;
+    min-width: 8rem;
+    margin-left: var(--space-2);
+    border-bottom: 1px solid var(--steel-700);
+}
+
+@media (min-width: 768px) {
+    .document-signatures {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8);
+    }
+}

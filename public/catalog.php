@@ -1,6 +1,7 @@
 <?php
 
 $pageTitle = 'Каталог товарів — система складу';
+$pageStyles = ['assets/css/pages/catalog.css'];
 $pageScript = 'assets/js/catalog.js';
 $csrfToken = csrf_token();
 require __DIR__ . '/includes/header.php';
@@ -52,5 +53,5 @@ require __DIR__ . '/includes/header.php';
         <button class="btn btn-outline-secondary" id="catalog-next" type="button" disabled>Далі</button>
     </div>
 </div>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3" id="catalog-results"></div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 catalog-results" id="catalog-results"></div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

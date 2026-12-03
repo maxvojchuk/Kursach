@@ -4,13 +4,14 @@ require_once __DIR__ . '/../src/auth.php';
 require_role('worker', 'admin');
 
 $pageTitle = 'Дашборд — система складу';
+$pageStyles = ['assets/css/pages/dashboard.css'];
 $pageScript = 'assets/js/dashboard.js';
 $pageExternalScripts = [
     'https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js',
 ];
 require __DIR__ . '/includes/header.php';
 ?>
-<div id="dashboard-page">
+<div id="dashboard-page" class="dashboard-page">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
         <div>
             <h1 class="h2 mb-1">Дашборд складу</h1>

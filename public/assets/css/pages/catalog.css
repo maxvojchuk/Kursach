@@ -1,0 +1,39 @@
+/* Catalog result cards and loading state. Depends on color and spacing tokens. */
+
+.catalog-results .card h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    color: var(--ink);
+}
+
+.catalog-results[aria-busy="true"]::before {
+    content: "Завантаження…";
+    display: block;
+    min-height: var(--space-12);
+    margin: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, var(--concrete), var(--steel-50), var(--concrete));
+    background-size: 200% 100%;
+    color: var(--steel-700);
+    text-align: center;
+    animation: loading-shimmer 1.5s ease-in-out infinite;
+}
+
+.catalog-results[aria-busy="true"]::before {
+    flex: 0 0 100%;
+    min-height: 14rem;
+    display: grid;
+    place-items: center;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .catalog-results.row-cols-lg-3 > * {
+        width: 50%;
+    }
+}

@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/auth.php';
 require_role('worker', 'admin');
 
 $pageTitle = 'Накладні — система складу';
+$pageStyles = [];
 $pageScript = 'assets/js/documents.js';
 $csrfToken = csrf_token();
 require __DIR__ . '/includes/header.php';

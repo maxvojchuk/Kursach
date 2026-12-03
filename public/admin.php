@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/auth.php';
 require_role('admin');
 
 $pageTitle = 'Адмін-панель — система складу';
+$pageStyles = [];
 $pageScript = 'assets/js/admin.js';
 $csrfToken = csrf_token();
 $currentUser = current_user();

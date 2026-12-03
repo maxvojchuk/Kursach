@@ -1,0 +1,103 @@
+/* Print-only document and barcode layouts. Depends on shared tokens, tables, and barcode styles. */
+
+@media print {
+    body.barcodes-print *,
+    body.document-print * {
+        border-radius: var(--radius-none) !important;
+        box-shadow: none !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        color: var(--print-ink) !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    body.barcodes-print,
+    body.document-print {
+        display: block;
+        min-height: 0;
+        background: var(--white);
+        color: var(--print-ink);
+    }
+
+    body.barcodes-print header,
+    body.barcodes-print footer,
+    body.barcodes-print .barcode-print__controls,
+    body.barcodes-print .barcode-print__message,
+    body.document-print > header,
+    body.document-print > footer,
+    body.document-print .document-print-controls {
+        display: none !important;
+    }
+
+    body.barcodes-print main.container,
+    body.document-print main.container {
+        max-width: none !important;
+        padding: var(--space-0) !important;
+    }
+
+    body.barcodes-print .barcode-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--print-gap);
+    }
+
+    body.barcodes-print .barcode-label {
+        padding: var(--print-padding);
+        border-radius: var(--radius-none);
+    }
+
+    body.barcodes-print .barcode-name {
+        min-height: var(--print-label-height);
+        font-size: 9pt;
+    }
+
+    body.barcodes-print .barcode-graphic {
+        max-height: 18mm;
+    }
+
+    body.barcodes-print .barcode-number {
+        font-size: 10pt;
+    }
+
+    body.document-print .document-print-heading,
+    body.document-print table,
+    body.document-print .document-signatures,
+    body.document-print tr {
+        break-inside: avoid;
+    }
+
+    body.document-print .table-responsive {
+        overflow: visible;
+        border: 0;
+    }
+
+    body.document-print .table-responsive > .table {
+        display: table;
+        min-width: 0;
+        color: var(--print-ink);
+    }
+
+    body.document-print .table-responsive thead {
+        display: table-header-group;
+    }
+
+    body.document-print .table-responsive tbody {
+        display: table-row-group;
+    }
+
+    body.document-print .table-responsive tr {
+        display: table-row;
+    }
+
+    body.document-print .table-responsive td,
+    body.document-print .table-responsive th {
+        display: table-cell;
+        color: var(--print-ink);
+        background: var(--white);
+        border: 1px solid var(--print-ink);
+    }
+
+    body.document-print .table-responsive td[data-label]::before {
+        content: none;
+    }
+}

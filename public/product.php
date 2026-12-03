@@ -2,6 +2,7 @@
 
 $productId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
 $pageTitle = 'Картка товару — система складу';
+$pageStyles = [];
 $pageScript = 'assets/js/product.js';
 require __DIR__ . '/includes/header.php';
 ?>

@@ -1,0 +1,39 @@
+/* Dashboard charts and KPI cards. Depends on color, radius, and spacing tokens. */
+
+.dashboard-chart {
+    position: relative;
+    height: 16rem;
+}
+
+.dashboard-chart-wide {
+    height: 20rem;
+}
+
+.dashboard-page .card {
+    border-left: 4px solid var(--steel-300);
+    border-radius: var(--radius-xl);
+}
+
+.dashboard-page .card h2 {
+    font-size: 1rem;
+}
+
+.dashboard-chart[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: var(--space-0);
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, var(--concrete), var(--steel-50), var(--concrete));
+    background-size: 200% 100%;
+    animation: loading-shimmer 1.5s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+    .dashboard-chart {
+        height: 18rem;
+    }
+
+    .dashboard-chart-wide {
+        height: 22rem;
+    }
+}

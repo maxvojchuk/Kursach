@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/auth.php';
 require_role('worker', 'admin');
 
 $pageTitle = 'Керування даними — система складу';
+$pageStyles = [];
 $pageScript = 'assets/js/manage.js';
 $csrfToken = csrf_token();
 require __DIR__ . '/includes/header.php';

@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/auth.php';
 require_role('worker', 'admin');
 
 $pageTitle = 'Сканер штрихкодів — система складу';
+$pageStyles = ['assets/css/pages/scanner.css'];
 $pageScript = 'assets/js/scanner.js';
 $pageExternalScripts = [
     'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js',
@@ -11,7 +12,7 @@ $pageExternalScripts = [
 $csrfToken = csrf_token();
 require __DIR__ . '/includes/header.php';
 ?>
-<div id="scanner-page"
+<div id="scanner-page" class="scanner-page"
      data-csrf-token="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
         <div>
@@ -25,7 +26,7 @@ require __DIR__ . '/includes/header.php';
         Для доступу до камери потрібне захищене з’єднання HTTPS або локальна адреса localhost.
         Якщо камера недоступна, введіть штрихкод вручну.
     </div>
-    <div class="alert d-none" id="scanner-message" role="status" aria-live="polite"></div>
+    <div class="scanner-page__message alert d-none" id="scanner-message" role="status" aria-live="polite"></div>
 
     <section class="card mb-4" aria-labelledby="camera-title">
         <div class="card-body">
@@ -56,7 +57,7 @@ require __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <section class="card mb-4" id="unknown-product-panel" hidden aria-labelledby="unknown-title">
+    <section class="scanner-page__unknown-product card mb-4" id="unknown-product-panel" hidden aria-labelledby="unknown-title">
         <div class="card-body">
             <h2 class="h5" id="unknown-title">Новий товар</h2>
             <p class="text-muted">Штрихкод не знайдено. Заповніть форму, щоб створити товар і додати його до накладної.</p>

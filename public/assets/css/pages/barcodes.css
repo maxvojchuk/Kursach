@@ -1,0 +1,51 @@
+/* Barcode label layout. Depends on color, radius, and spacing tokens. */
+
+.barcode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--space-4);
+}
+
+.barcode-label {
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--steel-300);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    text-align: center;
+    break-inside: avoid;
+}
+
+.barcode-name {
+    min-height: 2.5rem;
+    margin: var(--space-0) var(--space-0) var(--space-1);
+    color: var(--steel-900);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.barcode-graphic {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 5rem;
+    color: var(--ink);
+}
+
+.barcode-number {
+    margin: var(--space-1) var(--space-0) var(--space-0);
+    color: var(--ink);
+    font-family: var(--font-monospace);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.12em;
+}
+
+.barcode-grid[aria-busy="true"]::before {
+    content: "";
+    min-height: 8rem;
+    grid-column: 1 / -1;
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, var(--concrete), var(--steel-50), var(--concrete));
+    background-size: 200% 100%;
+    animation: loading-shimmer 1.5s ease-in-out infinite;
+}

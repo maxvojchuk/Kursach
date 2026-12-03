@@ -1,6 +1,7 @@
 <?php
 
 $pageTitle = 'Головна — система складу';
+$pageStyles = ['assets/css/pages/home.css'];
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="p-4 p-md-5 home-hero">

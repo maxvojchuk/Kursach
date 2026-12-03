@@ -4,11 +4,12 @@ require_once __DIR__ . '/../src/auth.php';
 
 $currentUser = current_user();
 $pageTitle = 'Кошик — система складу';
+$pageStyles = ['assets/css/pages/cart.css'];
 $pageScript = 'assets/js/cart.js';
 $csrfToken = csrf_token();
 require __DIR__ . '/includes/header.php';
 ?>
-<div id="cart-page"
+<div id="cart-page" class="cart-page"
      data-csrf-token="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
      data-role="<?= htmlspecialchars($currentUser['role'] ?? 'guest', ENT_QUOTES, 'UTF-8') ?>">
     <h1 class="h2">Кошик</h1>

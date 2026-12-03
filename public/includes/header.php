@@ -27,7 +27,28 @@ $navCurrent = static fn(string $page): string =>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="assets/css/app.css" rel="stylesheet">
+    <link href="assets/css/base/tokens.css" rel="stylesheet">
+    <link href="assets/css/base/reset.css" rel="stylesheet">
+    <link href="assets/css/base/typography.css" rel="stylesheet">
+    <link href="assets/css/layout/page.css" rel="stylesheet">
+    <link href="assets/css/layout/header.css" rel="stylesheet">
+    <link href="assets/css/layout/footer.css" rel="stylesheet">
+    <link href="assets/css/components/buttons.css" rel="stylesheet">
+    <link href="assets/css/components/forms.css" rel="stylesheet">
+    <link href="assets/css/components/select-dropdown.css" rel="stylesheet">
+    <link href="assets/css/components/cards.css" rel="stylesheet">
+    <link href="assets/css/components/tables.css" rel="stylesheet">
+    <link href="assets/css/components/badges.css" rel="stylesheet">
+    <link href="assets/css/components/alerts.css" rel="stylesheet">
+    <link href="assets/css/components/modals.css" rel="stylesheet">
+    <link href="assets/css/components/pagination.css" rel="stylesheet">
+    <link href="assets/css/components/states.css" rel="stylesheet">
+    <?php if (isset($pageStyles) && is_array($pageStyles)): ?>
+        <?php foreach ($pageStyles as $pageStyle): ?>
+            <link href="<?= htmlspecialchars($pageStyle, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
+        <?php endforeach; ?>
+    <?php endif; ?>
+    <link href="assets/css/print.css" rel="stylesheet" media="print">
 </head>
 <body<?= isset($pageBodyClass) ? ' class="' . htmlspecialchars($pageBodyClass, ENT_QUOTES, 'UTF-8') . '"' : '' ?>>
 <header>

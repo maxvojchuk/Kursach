@@ -1,0 +1,47 @@
+/* Global reset and document defaults. Depends on tokens.css for shared colors and focus values. */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--bs-font-sans-serif);
+    line-height: 1.55;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+a {
+    color: var(--accent-hover);
+    text-underline-offset: 0.15em;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: var(--focus-offset);
+}
+
+::selection {
+    background: var(--accent-100);
+    color: var(--ink);
+}

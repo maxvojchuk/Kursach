@@ -1,0 +1,6 @@
+/* Site footer surface and border. Depends on color and spacing tokens. */
+
+footer {
+    border-color: var(--steel-200);
+    background: var(--concrete);
+}

@@ -1,0 +1,12 @@
+/* Font rendering and heading defaults. Depends on font and color tokens. */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--steel-900);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}

@@ -1,6 +1,7 @@
 (() => {
     const root = document.querySelector('#cart-page');
     const tbody = document.querySelector('#cart-items');
+    const table = tbody.closest('.table-responsive');
     const total = document.querySelector('#cart-total');
     const message = document.querySelector('#cart-message');
     const form = document.querySelector('#checkout-form');
@@ -133,12 +134,15 @@
     }
 
     async function loadCart() {
+        table.setAttribute('aria-busy', 'true');
         try {
             const data = await request('../api/cart.php');
             cartItems = data.items;
             render();
         } catch (error) {
             showMessage(error.message, 'danger');
+        } finally {
+            table.removeAttribute('aria-busy');
         }
     }
 

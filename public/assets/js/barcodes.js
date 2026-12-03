@@ -45,7 +45,7 @@
             bar.setAttribute('y', '3');
             bar.setAttribute('width', '1');
             bar.setAttribute('height', guard ? '53' : '45');
-            bar.setAttribute('fill', '#000');
+            bar.setAttribute('fill', 'currentColor');
             svg.append(bar);
         }
         return svg;
@@ -58,6 +58,7 @@
     }
 
     async function loadBarcodes() {
+        list.setAttribute('aria-busy', 'true');
         try {
             const response = await fetch('../api/products.php', {
                 headers: { Accept: 'application/json' }
@@ -93,6 +94,8 @@
             }
         } catch (error) {
             showError(error.message);
+        } finally {
+            list.removeAttribute('aria-busy');
         }
     }
 

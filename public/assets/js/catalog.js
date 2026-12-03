@@ -95,6 +95,7 @@
     async function loadCatalog() {
         status.textContent = 'Завантаження…';
         results.replaceChildren();
+        results.setAttribute('aria-busy', 'true');
         const params = new URLSearchParams(new FormData(form));
         params.set('page', String(page));
 
@@ -116,6 +117,8 @@
             results.replaceChildren();
             previousButton.disabled = true;
             nextButton.disabled = true;
+        } finally {
+            results.removeAttribute('aria-busy');
         }
     }
 

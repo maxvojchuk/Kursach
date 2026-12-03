@@ -27,6 +27,16 @@
         return data;
     }
 
+    async function loadTableData(target, url) {
+        const table = target.closest('.table-responsive');
+        table.setAttribute('aria-busy', 'true');
+        try {
+            return await request(url);
+        } finally {
+            table.removeAttribute('aria-busy');
+        }
+    }
+
     function addCell(row, value, label, secondary = false) {
         const cell = document.createElement('td');
         cell.textContent = value === null || value === undefined || value === '' ? '—' : String(value);
@@ -47,7 +57,7 @@
     }
 
     async function loadUsers() {
-        const data = await request('../api/admin_users.php');
+        const data = await loadTableData(usersList, '../api/admin_users.php');
         usersList.replaceChildren();
         for (const user of data.users) {
             const row = document.createElement('tr');
@@ -124,7 +134,7 @@
     }
 
     async function loadAudit() {
-        const data = await request('../api/admin_audit.php?limit=100');
+        const data = await loadTableData(auditList, '../api/admin_audit.php?limit=100');
         auditList.replaceChildren();
         for (const item of data.items) {
             const row = document.createElement('tr');
@@ -162,7 +172,7 @@
     }
 
     async function loadBackups() {
-        const data = await request('../api/admin_backups.php');
+        const data = await loadTableData(backupsList, '../api/admin_backups.php');
         backupsList.replaceChildren();
         for (const backup of data.items) {
             const row = document.createElement('tr');

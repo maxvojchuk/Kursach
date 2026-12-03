@@ -1,6 +1,7 @@
 (() => {
     const root = document.querySelector('#orders-page');
     const tbody = document.querySelector('#orders-list');
+    const table = tbody.closest('.table-responsive');
     const message = document.querySelector('#orders-message');
     const role = root.dataset.role;
     const csrfToken = root.dataset.csrfToken;
@@ -112,6 +113,7 @@
     }
 
     async function loadOrders() {
+        table.setAttribute('aria-busy', 'true');
         try {
             const data = await request('../api/orders.php');
             tbody.replaceChildren();
@@ -167,6 +169,8 @@
         } catch (error) {
             showMessage(error.message, 'danger');
             return false;
+        } finally {
+            table.removeAttribute('aria-busy');
         }
     }
 

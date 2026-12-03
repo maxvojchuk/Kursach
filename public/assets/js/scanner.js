@@ -141,15 +141,20 @@
 
     async function loadCategories() {
         if (categoriesLoaded) return;
-        const data = await request('../api/categories.php');
-        categorySelect.replaceChildren();
-        for (const category of data.items) {
-            const option = document.createElement('option');
-            option.value = category.id;
-            option.textContent = category.name;
-            categorySelect.append(option);
+        categorySelect.setAttribute('aria-busy', 'true');
+        try {
+            const data = await request('../api/categories.php');
+            categorySelect.replaceChildren();
+            for (const category of data.items) {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                categorySelect.append(option);
+            }
+            categoriesLoaded = true;
+        } finally {
+            categorySelect.removeAttribute('aria-busy');
         }
-        categoriesLoaded = true;
     }
 
     async function showNewProductForm(barcode) {

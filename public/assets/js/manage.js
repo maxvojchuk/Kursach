@@ -4,6 +4,7 @@
     const addButton = document.querySelector('#management-add');
     const head = document.querySelector('#management-head');
     const body = document.querySelector('#management-body');
+    const table = body.closest('.table-responsive');
     const message = document.querySelector('#management-message');
     const form = document.querySelector('#management-form');
     const fieldsContainer = document.querySelector('#management-fields');
@@ -166,6 +167,8 @@
     async function loadRows() {
         const definition = definitions[entitySelect.value];
         showMessage(`Завантаження: ${definition.title.toLowerCase()}…`, 'info');
+        table.setAttribute('aria-busy', 'true');
+        entitySelect.setAttribute('aria-busy', 'true');
         try {
             const data = await request(definition.endpoint);
             rows = data.items;
@@ -175,6 +178,9 @@
             rows = [];
             renderTable();
             showMessage(error.message, 'danger');
+        } finally {
+            table.removeAttribute('aria-busy');
+            entitySelect.removeAttribute('aria-busy');
         }
     }
 

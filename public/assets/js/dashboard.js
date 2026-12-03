@@ -2,6 +2,8 @@
     const message = document.querySelector('#dashboard-message');
     const period = document.querySelector('#dashboard-period');
     const lowStockList = document.querySelector('#low-stock-list');
+    const table = lowStockList.closest('.table-responsive');
+    const charts = document.querySelectorAll('.dashboard-chart');
 
     function showMessage(text) {
         message.textContent = text;
@@ -53,6 +55,8 @@
             throw new Error('Не вдалося завантажити Chart.js. Перевірте доступ до CDN.');
         }
 
+        const styles = getComputedStyle(document.documentElement);
+        const color = (token) => styles.getPropertyValue(token).trim();
         const categoryItems = data.stock_by_category;
         new window.Chart(document.querySelector('#stock-chart'), {
             type: 'bar',
@@ -61,7 +65,7 @@
                 datasets: [{
                     label: 'Залишок',
                     data: categoryItems.map((item) => Number(item.quantity)),
-                    backgroundColor: '#2F5D8A'
+                    backgroundColor: color('--info')
                 }]
             },
             options: {
@@ -79,15 +83,15 @@
                     {
                         label: 'Прихід',
                         data: data.movements.map((item) => Number(item.receipt)),
-                        borderColor: '#2F6F4F',
-                        backgroundColor: '#2F6F4F',
+                        borderColor: color('--success'),
+                        backgroundColor: color('--success'),
                         tension: 0.2
                     },
                     {
                         label: 'Видаток',
                         data: data.movements.map((item) => Number(item.issue)),
-                        borderColor: '#A32A2A',
-                        backgroundColor: '#A32A2A',
+                        borderColor: color('--danger'),
+                        backgroundColor: color('--danger'),
                         tension: 0.2
                     }
                 ]
@@ -106,7 +110,7 @@
                 datasets: [{
                     label: 'Видаток за 30 днів',
                     data: data.top_products.map((item) => Number(item.quantity)),
-                    backgroundColor: '#C2410C'
+                    backgroundColor: color('--accent')
                 }]
             },
             options: {
@@ -119,6 +123,8 @@
     }
 
     async function loadDashboard() {
+        table.setAttribute('aria-busy', 'true');
+        charts.forEach((chart) => chart.setAttribute('aria-busy', 'true'));
         try {
             const response = await fetch('../api/dashboard.php', {
                 headers: { Accept: 'application/json' }
@@ -131,6 +137,9 @@
             createCharts(data);
         } catch (error) {
             showMessage(error.message);
+        } finally {
+            table.removeAttribute('aria-busy');
+            charts.forEach((chart) => chart.removeAttribute('aria-busy'));
         }
     }
 

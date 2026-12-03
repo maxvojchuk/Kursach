@@ -55,6 +55,8 @@
     }
 
     async function loadDocuments() {
+        const table = list.closest('.table-responsive');
+        table.setAttribute('aria-busy', 'true');
         try {
             const data = await request('../api/documents.php');
             list.replaceChildren();
@@ -108,6 +110,8 @@
         } catch (error) {
             showMessage(error.message, 'danger');
             return false;
+        } finally {
+            table.removeAttribute('aria-busy');
         }
     }
 

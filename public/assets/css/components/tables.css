@@ -1,0 +1,233 @@
+/* Data tables and responsive row cards. Depends on color, radius, shadow, and spacing tokens. */
+
+.table-responsive {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+}
+
+.table-responsive .table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    --bs-table-striped-bg: transparent;
+}
+
+.table-responsive thead {
+    display: none;
+}
+
+.table {
+    --bs-table-cell-padding-y: var(--space-2-5);
+    --bs-table-cell-padding-x: var(--space-3);
+    --bs-table-color: var(--ink);
+    --bs-table-bg: var(--white);
+    --bs-table-border-color: var(--steel-200);
+    --bs-table-striped-bg: var(--steel-50);
+    --bs-table-striped-color: var(--ink);
+    --bs-table-hover-bg: var(--accent-50);
+    --bs-table-hover-color: var(--ink);
+    --bs-table-active-bg: var(--accent-100);
+    --bs-table-active-color: var(--ink);
+    margin-bottom: var(--space-0);
+    vertical-align: middle;
+}
+
+.table thead th {
+    position: sticky;
+    top: var(--space-0);
+    z-index: var(--z-sticky);
+    background: var(--concrete);
+    color: var(--steel-700);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.table tbody tr {
+    transition: background-color 180ms ease;
+}
+
+.table-hover tr:hover > * {
+    --bs-table-bg-state: var(--accent-50);
+}
+
+tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.table-responsive td[data-label] {
+    display: grid;
+    grid-template-columns: minmax(6rem, 36%) minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: start;
+    padding: var(--space-2-5);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.table-responsive td[data-label]::before {
+    content: attr(data-label);
+    color: var(--steel-700);
+    font-family: var(--bs-font-sans-serif);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.table-responsive td[data-label="Штрихкод"],
+.table-responsive td[data-label="SKU"],
+.table-responsive td[data-label="Кількість"] {
+    font-family: var(--font-monospace);
+    font-variant-numeric: tabular-nums;
+}
+
+.table-responsive tbody {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.table-responsive tr {
+    display: block;
+    border: 1px solid var(--steel-200);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.table-responsive tr > * {
+    border: 0;
+    background: transparent;
+}
+
+.table-responsive tr:nth-of-type(even) {
+    background: var(--steel-50);
+}
+
+.table-responsive td[data-label="Дії"] {
+    display: block;
+    border-top: 1px solid var(--steel-200);
+}
+
+.table-responsive td[data-label="Дії"]::before {
+    display: block;
+    margin-bottom: var(--space-2);
+}
+
+.table-responsive td[colspan] {
+    display: block;
+    padding: var(--space-5);
+    text-align: left;
+}
+
+.table-responsive td[colspan]::before {
+    content: none;
+}
+
+.table-responsive tr[data-details-for] td[colspan] {
+    overflow-wrap: anywhere;
+}
+
+.table-responsive[aria-busy="true"]::after {
+    content: "Завантаження…";
+    display: block;
+    min-height: var(--space-12);
+    margin: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, var(--concrete), var(--steel-50), var(--concrete));
+    background-size: 200% 100%;
+    color: var(--steel-700);
+    text-align: center;
+    animation: loading-shimmer 1.5s ease-in-out infinite;
+}
+
+@supports selector(.table-responsive:has(.dropdown-menu.show)) {
+    .table-responsive:has(.dropdown-menu.show) {
+        overflow: visible;
+    }
+}
+
+@media (min-width: 768px) {
+    .table-responsive {
+        overflow-x: auto;
+        border: 1px solid var(--steel-200);
+        border-radius: var(--radius-lg);
+        background: var(--white);
+    }
+
+    .table-responsive .table {
+        display: table;
+        width: 100%;
+        min-width: 0;
+        border-collapse: collapse;
+        border-spacing: 0;
+        --bs-table-striped-bg: var(--steel-50);
+    }
+
+    .table-responsive thead {
+        display: table-header-group;
+    }
+
+    .table-responsive tbody {
+        display: table-row-group;
+        gap: var(--space-0);
+    }
+
+    .table-responsive tr {
+        display: table-row;
+        border: 0;
+        border-radius: var(--radius-none);
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .table-responsive tr > * {
+        display: table-cell;
+        border: 0;
+        border-bottom: 1px solid var(--steel-200);
+        background: transparent;
+        padding: var(--space-2-5) var(--space-3);
+    }
+
+    .table-responsive tr:nth-of-type(even) {
+        background: transparent;
+    }
+
+    .table-responsive td[data-label] {
+        display: table-cell;
+        overflow-wrap: normal;
+    }
+
+    .table-responsive td[data-label]::before,
+    .table-responsive td[colspan]::before {
+        content: none;
+    }
+
+    .table-responsive td[data-label="Дії"] {
+        display: table-cell;
+        border-top: 0;
+    }
+
+    .table-responsive td[colspan] {
+        display: table-cell;
+        padding: var(--space-2-5) var(--space-3);
+        text-align: inherit;
+    }
+
+    .table-responsive td[data-secondary="true"],
+    .table-responsive th[data-secondary="true"] {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .table-responsive td[data-secondary="true"],
+    .table-responsive th[data-secondary="true"] {
+        display: table-cell;
+    }
+}

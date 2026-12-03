@@ -1,0 +1,21 @@
+/* Pagination controls. Depends on color, radius, and focus tokens. */
+
+.pagination > .btn,
+.pagination .page-link {
+    border-radius: var(--radius-pill);
+}
+
+.page-link {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-hover);
+}
+
+.page-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: var(--focus-offset);
+    box-shadow: var(--focus-ring);
+}

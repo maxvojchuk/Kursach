@@ -1,0 +1,153 @@
+/* Button variants and interaction states. Depends on color, radius, spacing, and focus tokens. */
+
+.navbar .btn-light,
+.navbar .btn-primary {
+    border-radius: var(--radius-pill);
+}
+
+.navbar .btn-outline-light {
+    --bs-btn-color: var(--paper);
+    --bs-btn-border-color: var(--steel-500);
+    --bs-btn-hover-color: var(--paper);
+    --bs-btn-hover-bg: var(--steel-700);
+    --bs-btn-hover-border-color: var(--steel-700);
+}
+
+.navbar .btn-light {
+    --bs-btn-color: var(--ink);
+    --bs-btn-bg: var(--white);
+    --bs-btn-border-color: var(--white);
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-hover-bg: var(--concrete);
+    --bs-btn-hover-border-color: var(--concrete);
+}
+
+.btn {
+    --bs-btn-border-radius: var(--radius-md);
+    --bs-btn-font-weight: 600;
+    --bs-btn-box-shadow: none;
+    --bs-btn-focus-box-shadow: var(--focus-ring);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-0) var(--space-5);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-transform: none;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) {
+    .btn-primary:hover:not(:disabled):not(:active),
+    .btn-success:hover:not(:disabled):not(:active),
+    .navbar .btn-light:hover:not(:disabled):not(:active) {
+        box-shadow: var(--shadow-sm);
+        transform: translateY(var(--space-negative-1px));
+
+    }
+}
+
+.btn:active:not(:disabled) {
+    box-shadow: none;
+    transform: translateY(var(--space-0));
+}
+
+.btn:focus-visible {
+    box-shadow: var(--focus-ring);
+}
+
+.btn:disabled,
+.btn.disabled {
+    opacity: 1;
+    color: var(--steel-700);
+    background-color: var(--concrete);
+    border-color: var(--steel-300);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-sm {
+    min-height: 44px;
+    padding-inline: var(--space-3);
+}
+
+.card .btn {
+    width: 100%;
+}
+
+.btn-primary {
+    --bs-btn-color: var(--white);
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: var(--white);
+    --bs-btn-hover-bg: var(--accent-hover);
+    --bs-btn-hover-border-color: var(--accent-hover);
+    --bs-btn-active-bg: var(--accent-hover);
+    --bs-btn-active-border-color: var(--accent-hover);
+}
+
+.btn-success {
+    --bs-btn-color: var(--white);
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: var(--white);
+    --bs-btn-hover-bg: var(--accent-hover);
+    --bs-btn-hover-border-color: var(--accent-hover);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--steel-700);
+    --bs-btn-bg: var(--white);
+    --bs-btn-border-color: var(--steel-300);
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-hover-bg: var(--concrete);
+    --bs-btn-hover-border-color: var(--steel-300);
+    --bs-btn-active-color: var(--ink);
+    --bs-btn-active-bg: var(--concrete);
+    --bs-btn-active-border-color: var(--steel-300);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--steel-700);
+    --bs-btn-bg: var(--white);
+    --bs-btn-border-color: var(--steel-300);
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-hover-bg: var(--concrete);
+    --bs-btn-hover-border-color: var(--steel-300);
+    --bs-btn-active-color: var(--ink);
+    --bs-btn-active-bg: var(--concrete);
+    --bs-btn-active-border-color: var(--steel-300);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--danger);
+    --bs-btn-border-color: var(--danger);
+    --bs-btn-hover-color: var(--danger-text);
+    --bs-btn-hover-bg: var(--danger-50);
+    --bs-btn-hover-border-color: var(--danger);
+    --bs-btn-active-color: var(--danger-text);
+    --bs-btn-active-bg: var(--danger-50);
+    --bs-btn-active-border-color: var(--danger);
+}
+
+.btn-outline-dark {
+    --bs-btn-color: var(--steel-900);
+    --bs-btn-bg: var(--white);
+    --bs-btn-border-color: var(--steel-300);
+    --bs-btn-hover-color: var(--paper);
+    --bs-btn-hover-bg: var(--steel-900);
+    --bs-btn-hover-border-color: var(--steel-900);
+}
+
+@media (min-width: 768px) {
+    .btn-sm {
+        min-height: 36px;
+    }
+
+    .card .btn {
+        width: auto;
+    }
+}

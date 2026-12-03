@@ -1,0 +1,23 @@
+/* Reusable card surfaces and hover states. Depends on color, radius, and shadow tokens. */
+
+.card {
+    --bs-card-border-color: var(--steel-200);
+    --bs-card-border-radius: var(--radius-lg);
+    --bs-card-bg: var(--white);
+    border: 1px solid var(--steel-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        --bs-box-shadow-sm: var(--shadow-md);
+        box-shadow: var(--shadow-md);
+        transform: translateY(var(--space-negative-2px));
+    }
+}
+
+.card img {
+    border-radius: var(--radius-md);
+}

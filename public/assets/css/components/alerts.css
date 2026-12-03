@@ -1,0 +1,33 @@
+/* Alert messages. Depends on color, radius, and state tokens. */
+
+.alert {
+    border: 1px solid var(--steel-200);
+    border-left: 4px solid var(--steel-500);
+    border-radius: var(--radius-lg);
+    color: var(--ink);
+    animation: soft-entry 200ms ease both;
+}
+
+.alert-success {
+    border-left-color: var(--success);
+    background: var(--success-50);
+    color: var(--success-text);
+}
+
+.alert-danger {
+    border-left-color: var(--danger);
+    background: var(--danger-50);
+    color: var(--danger-text);
+}
+
+.alert-info {
+    border-left-color: var(--info);
+    background: var(--info-50);
+    color: var(--info-text);
+}
+
+.alert-warning {
+    border-left-color: var(--warning-strong);
+    background: var(--warning-50);
+    color: var(--ink);
+}

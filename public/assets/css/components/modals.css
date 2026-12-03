@@ -1,0 +1,46 @@
+/* Modal surfaces, controls, and transitions. Depends on color, radius, shadow, and spacing tokens. */
+
+.modal-header .btn-close {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.modal-content {
+    border: 1px solid var(--steel-200);
+    border-left: 4px solid var(--steel-500);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal.fade .modal-dialog {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+    transition: opacity 200ms ease, transform 200ms ease-out;
+}
+
+.modal.show .modal-dialog {
+    opacity: 1;
+    transform: translateY(var(--space-0));
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--steel-200);
+    background: var(--paper);
+}
+
+.modal-footer {
+    position: sticky;
+    bottom: var(--space-0);
+    z-index: var(--z-sticky);
+}
+
+.modal-footer .btn {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .modal-footer .btn {
+        width: auto;
+    }
+}

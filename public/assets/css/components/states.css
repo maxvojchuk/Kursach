@@ -1,0 +1,39 @@
+/* Loading and reduced-motion states. Depends on color, radius, and spacing tokens. */
+
+.loading-state {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, var(--concrete) 0%, var(--steel-50) 50%, var(--concrete) 100%);
+    background-size: 200% 100%;
+    animation: loading-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes soft-entry {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-2));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(var(--space-0));
+    }
+}
+
+@keyframes loading-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root *,
+    :root *::before,
+    :root *::after {
+        scroll-behavior: auto;
+        transition: none;
+        animation: none;
+        transform: none;
+
+    }
+}

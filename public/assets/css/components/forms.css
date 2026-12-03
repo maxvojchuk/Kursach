@@ -1,0 +1,108 @@
+/* Text fields, labels, checks, and validation feedback. Depends on color, radius, spacing, and focus tokens. */
+
+.form-control {
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    color: var(--ink);
+    border-color: var(--steel-300);
+    border-radius: var(--radius-md);
+}
+
+.form-control:hover:not(:disabled) {
+    border-color: var(--steel-500);
+}
+
+.form-control:disabled {
+    color: var(--steel-700);
+    background-color: var(--concrete);
+    cursor: not-allowed;
+}
+
+.form-control:not(textarea) {
+    height: 44px;
+    line-height: 1;
+}
+
+.form-control::placeholder {
+    color: var(--steel-500);
+    opacity: 1;
+}
+
+.form-control.is-invalid:focus {
+    border-color: var(--danger);
+    box-shadow: var(--danger-ring);
+}
+
+.form-control.is-valid:focus {
+    border-color: var(--success);
+    box-shadow: var(--success-ring);
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}
+
+.form-control:user-invalid {
+    border-color: var(--danger);
+}
+
+.form-control:user-invalid:focus {
+    box-shadow: var(--danger-ring);
+}
+
+.form-label {
+    margin-bottom: var(--space-2);
+    color: var(--steel-700);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.form-text,
+.invalid-feedback {
+    font-size: 0.8125rem;
+}
+
+.invalid-feedback {
+    color: var(--danger);
+}
+
+.invalid-feedback::before {
+    content: "!";
+    display: inline-grid;
+    width: 1rem;
+    height: 1rem;
+    margin-right: var(--space-1);
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+}
+
+.form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-color: var(--steel-500);
+    border-radius: var(--radius-sm);
+}
+
+.form-check {
+    min-height: 44px;
+}
+
+.form-check-input {
+    min-width: 20px;
+    min-height: 20px;
+}
+
+.form-check-input:checked {
+    border-color: var(--accent);
+    background-color: var(--accent);
+}
+
+.form-check-input:focus-visible {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}

@@ -24,6 +24,29 @@ require __DIR__ . '/includes/header.php';
         </div>
     </div>
 
+    <section class="dashboard-kpis mb-4" aria-label="Ключові показники складу">
+        <article class="dashboard-kpi">
+            <span class="dashboard-kpi-label">Залишок</span>
+            <strong id="dashboard-stock-total" aria-live="polite">—</strong>
+            <span class="dashboard-kpi-note">одиниць на складі</span>
+        </article>
+        <article class="dashboard-kpi">
+            <span class="dashboard-kpi-label">Надходження</span>
+            <strong id="dashboard-receipt-total" aria-live="polite">—</strong>
+            <span class="dashboard-kpi-note">одиниць за 30 днів</span>
+        </article>
+        <article class="dashboard-kpi">
+            <span class="dashboard-kpi-label">Видаток</span>
+            <strong id="dashboard-issue-total" aria-live="polite">—</strong>
+            <span class="dashboard-kpi-note">одиниць за 30 днів</span>
+        </article>
+        <article class="dashboard-kpi">
+            <span class="dashboard-kpi-label">Малі залишки</span>
+            <strong id="dashboard-low-stock-total" aria-live="polite">—</strong>
+            <span class="dashboard-kpi-note">товарів для поповнення</span>
+        </article>
+    </section>
+
     <div class="alert d-none" id="dashboard-message" role="status" aria-live="polite"></div>
     <div class="row g-4 mb-4">
         <section class="col-12 col-xl-6" aria-labelledby="stock-chart-title">

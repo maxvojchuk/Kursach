@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = 'Реєстрація — система складу';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="card shadow-sm auth-card">
+<section class="card auth-card">
     <div class="card-body p-4">
         <h1 class="h3 mb-4">Реєстрація замовника</h1>
         <p class="text-muted">Після реєстрації обліковому запису буде призначено роль замовника.</p>

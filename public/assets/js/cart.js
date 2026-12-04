@@ -56,6 +56,7 @@
             name.className = 'fw-semibold';
             name.textContent = item.name;
             nameCell.append(name);
+            nameCell.dataset.label = 'Товар';
             if (item.barcode) {
                 const barcode = document.createElement('small');
                 barcode.className = 'text-muted';
@@ -71,11 +72,13 @@
             totalValue += lineTotal;
             const priceCell = document.createElement('td');
             priceCell.textContent = money(price);
+            priceCell.dataset.label = 'Ціна';
             row.append(priceCell);
 
             const stockCell = document.createElement('td');
             stockCell.className = item.available ? 'text-success' : 'text-danger';
             stockCell.textContent = `${available} ${item.unit}`;
+            stockCell.dataset.label = 'Залишок';
             row.append(stockCell);
 
             const quantityCell = document.createElement('td');
@@ -89,13 +92,16 @@
             if (available > 0) quantityInput.max = item.available_quantity;
             quantityInput.addEventListener('change', () => updateQuantity(item.product_id, quantityInput));
             quantityCell.append(quantityInput);
+            quantityCell.dataset.label = 'Кількість';
             row.append(quantityCell);
 
             const totalCell = document.createElement('td');
             totalCell.textContent = money(lineTotal);
+            totalCell.dataset.label = 'Сума';
             row.append(totalCell);
 
             const actionCell = document.createElement('td');
+            actionCell.dataset.label = 'Дії';
             const remove = document.createElement('button');
             remove.className = 'btn btn-sm btn-outline-danger';
             remove.type = 'button';

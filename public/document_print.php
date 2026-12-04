@@ -117,12 +117,12 @@ $statusLabels = ['draft' => 'Чернетка', 'posted' => 'Проведено'
             <tbody>
                 <?php foreach ($items as $index => $item): ?>
                     <tr>
-                        <td><?= $index + 1 ?></td>
-                        <td><?= htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($item['barcode'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($item['quantity'] . ' ' . $item['unit'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= number_format((float) $item['unit_price'], 2, ',', ' ') ?></td>
-                        <td><?= number_format((float) $item['line_total'], 2, ',', ' ') ?></td>
+                        <td data-label="№"><?= $index + 1 ?></td>
+                        <td data-label="Товар"><?= htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td data-label="Штрихкод"><?= htmlspecialchars($item['barcode'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td data-label="Кількість"><?= htmlspecialchars($item['quantity'] . ' ' . $item['unit'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td data-label="Ціна за одиницю"><?= number_format((float) $item['unit_price'], 2, ',', ' ') ?></td>
+                        <td data-label="Сума"><?= number_format((float) $item['line_total'], 2, ',', ' ') ?></td>
                     </tr>
                 <?php endforeach; ?>
                 <?php if ($items === []): ?>
@@ -132,7 +132,7 @@ $statusLabels = ['draft' => 'Чернетка', 'posted' => 'Проведено'
             <tfoot>
                 <tr>
                     <th colspan="5" class="text-end">Разом</th>
-                    <th><?= number_format((float) $total, 2, ',', ' ') ?></th>
+                    <td class="text-end" data-label="Разом"><?= number_format((float) $total, 2, ',', ' ') ?></td>
                 </tr>
             </tfoot>
         </table>

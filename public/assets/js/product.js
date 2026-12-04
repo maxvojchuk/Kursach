@@ -20,12 +20,12 @@
 
             const item = data.item;
             const card = document.createElement('article');
-            card.className = 'card shadow-sm';
+            card.className = 'card';
             const body = document.createElement('div');
             body.className = 'card-body p-4';
             addText(body, 'p', 'text-muted mb-2', item.category_name);
             addText(body, 'h1', 'h2', item.name);
-            addText(body, 'p', 'mb-2', `Штрихкод: ${item.barcode}`);
+            addText(body, 'p', 'product-sku mb-2', `Штрихкод: ${item.barcode}`);
             addText(body, 'p', 'mb-2', `Одиниця виміру: ${item.unit}`);
             addText(body, 'p', 'mb-2', `Залишок: ${Number(item.quantity)} ${item.unit}`);
             addText(body, 'p', 'fs-4 fw-semibold mb-0',

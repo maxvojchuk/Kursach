@@ -56,10 +56,12 @@
             const row = document.createElement('tr');
             const name = document.createElement('td');
             name.textContent = `${product.name} (${product.unit})`;
+            name.dataset.label = 'Товар';
             row.append(name);
 
             const barcode = document.createElement('td');
             barcode.textContent = product.barcode;
+            barcode.dataset.label = 'Штрихкод';
             row.append(barcode);
 
             const quantityCell = document.createElement('td');
@@ -80,9 +82,11 @@
                 product.quantityMilli = nextQuantity;
             });
             quantityCell.append(quantity);
+            quantityCell.dataset.label = 'Кількість';
             row.append(quantityCell);
 
             const actionCell = document.createElement('td');
+            actionCell.dataset.label = 'Дії';
             const remove = document.createElement('button');
             remove.className = 'btn btn-sm btn-outline-danger';
             remove.type = 'button';

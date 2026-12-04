@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../src/auth.php';
 
 $pageTitle = $pageTitle ?? 'Склад — облік товарів';
 $currentUser = current_user();
+$currentPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 $roleMenuLabels = [
     'guest' => 'Обліковий запис гостя',
     'customer' => 'Кабінет замовника',
@@ -17,6 +18,9 @@ $roleMenuLabels = [
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/css/app.css" rel="stylesheet">
 </head>
@@ -31,22 +35,22 @@ $roleMenuLabels = [
             </button>
             <div class="collapse navbar-collapse" id="mainMenu">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="index.php">Головна</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalog.php">Каталог</a></li>
-                    <li class="nav-item"><a class="nav-link" href="cart.php">Кошик</a></li>
-                    <li class="nav-item"><a class="nav-link" href="orders.php">Замовлення</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.php"<?= $currentPage === 'index.php' ? ' aria-current="page"' : '' ?>>Головна</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.php"<?= $currentPage === 'catalog.php' ? ' aria-current="page"' : '' ?>>Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.php"<?= $currentPage === 'cart.php' ? ' aria-current="page"' : '' ?>>Кошик</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.php"<?= $currentPage === 'orders.php' ? ' aria-current="page"' : '' ?>>Замовлення</a></li>
                     <?php if (
                         $currentUser !== null
                         && in_array($currentUser['role'], ['worker', 'admin'], true)
                     ): ?>
-                        <li class="nav-item"><a class="nav-link" href="dashboard.php">Дашборд</a></li>
-                        <li class="nav-item"><a class="nav-link" href="documents.php">Накладні</a></li>
-                        <li class="nav-item"><a class="nav-link" href="scanner.php">Сканер</a></li>
-                        <li class="nav-item"><a class="nav-link" href="barcodes.php">Штрихкоди</a></li>
-                        <li class="nav-item"><a class="nav-link" href="manage.php">Керування даними</a></li>
+                        <li class="nav-item"><a class="nav-link" href="dashboard.php"<?= $currentPage === 'dashboard.php' ? ' aria-current="page"' : '' ?>>Дашборд</a></li>
+                        <li class="nav-item"><a class="nav-link" href="documents.php"<?= $currentPage === 'documents.php' ? ' aria-current="page"' : '' ?>>Накладні</a></li>
+                        <li class="nav-item"><a class="nav-link" href="scanner.php"<?= $currentPage === 'scanner.php' ? ' aria-current="page"' : '' ?>>Сканер</a></li>
+                        <li class="nav-item"><a class="nav-link" href="barcodes.php"<?= $currentPage === 'barcodes.php' ? ' aria-current="page"' : '' ?>>Штрихкоди</a></li>
+                        <li class="nav-item"><a class="nav-link" href="manage.php"<?= $currentPage === 'manage.php' ? ' aria-current="page"' : '' ?>>Керування даними</a></li>
                     <?php endif; ?>
                     <?php if ($currentUser !== null && $currentUser['role'] === 'admin'): ?>
-                        <li class="nav-item"><a class="nav-link" href="admin.php">Адмін-панель</a></li>
+                        <li class="nav-item"><a class="nav-link" href="admin.php"<?= $currentPage === 'admin.php' ? ' aria-current="page"' : '' ?>>Адмін-панель</a></li>
                     <?php endif; ?>
                     <?php if ($currentUser !== null): ?>
                         <li class="nav-item">
@@ -82,4 +86,4 @@ $roleMenuLabels = [
         </div>
     </nav>
 </header>
-<main class="container py-4">
+<main class="container">

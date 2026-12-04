@@ -129,14 +129,15 @@
 
         for (const record of rows) {
             const row = document.createElement('tr');
-            for (const [key] of definition.columns) {
+            for (const [key, label] of definition.columns) {
                 const cell = document.createElement('td');
                 cell.textContent = displayValue(entitySelect.value, record, key);
+                cell.dataset.label = label;
                 row.append(cell);
             }
 
             const actions = document.createElement('td');
-            actions.className = 'text-nowrap';
+            actions.dataset.label = 'Дії';
             const editButton = document.createElement('button');
             editButton.type = 'button';
             editButton.className = 'btn btn-sm btn-outline-primary me-2';

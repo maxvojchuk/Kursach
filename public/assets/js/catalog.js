@@ -38,25 +38,34 @@
         }
 
         for (const item of items) {
-            const column = element('div', 'col');
-            const card = element('article', 'card h-100 shadow-sm');
+            const column = element('div', 'catalog-item');
+            const card = element('article', 'card h-100');
             const body = element('div', 'card-body d-flex flex-column');
-            body.append(element('div', 'small text-muted mb-2', item.category_name));
+            const category = element('div', 'catalog-category small text-muted mb-2', item.category_name);
+            category.dataset.label = 'Група';
+            body.append(category);
 
             const title = element('h2', 'h5');
             const link = element('a', 'text-decoration-none', item.name);
             link.href = `product.php?id=${encodeURIComponent(item.id)}`;
             title.append(link);
+            title.dataset.label = 'Товар';
             body.append(title);
-            body.append(element('p', 'small text-muted mb-2', `Штрихкод: ${item.barcode}`));
+            const barcode = element('p', 'catalog-barcode small mb-2', `Штрихкод: ${item.barcode}`);
+            barcode.dataset.label = 'Штрихкод';
+            body.append(barcode);
 
             const quantity = Number(item.quantity);
-            body.append(element(
+            const stock = element(
                 'p',
-                quantity > 0 ? 'small text-success mt-auto mb-2' : 'small text-danger mt-auto mb-2',
+                quantity > 0 ? 'catalog-stock in-stock mt-auto mb-2' : 'catalog-stock out-of-stock mt-auto mb-2',
                 quantity > 0 ? `У наявності: ${quantity} ${item.unit}` : 'Немає в наявності'
-            ));
-            body.append(element('p', 'fs-5 fw-semibold mb-0', money(item.price)));
+            );
+            stock.dataset.label = 'Залишок';
+            body.append(stock);
+            const price = element('p', 'catalog-price mb-0', money(item.price));
+            price.dataset.label = 'Ціна';
+            body.append(price);
             const addButton = element('button', 'btn btn-primary mt-3', 'Додати до кошика');
             addButton.type = 'button';
             addButton.disabled = quantity <= 0;

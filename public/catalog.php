@@ -8,7 +8,7 @@ require __DIR__ . '/includes/header.php';
 <section class="mb-4">
     <h1 class="h2">Каталог товарів</h1>
     <p class="text-muted">Знайдіть товар за назвою або штрихкодом.</p>
-    <form class="row g-2 align-items-end" id="catalog-filters"
+    <form class="row g-2 align-items-end catalog-filters" id="catalog-filters"
           data-csrf-token="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
         <div class="col-12 col-md-4">
             <label class="form-label" for="catalog-search">Пошук</label>
@@ -52,5 +52,5 @@ require __DIR__ . '/includes/header.php';
         <button class="btn btn-outline-secondary" id="catalog-next" type="button" disabled>Далі</button>
     </div>
 </div>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3" id="catalog-results"></div>
+<div class="catalog-grid" id="catalog-results"></div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

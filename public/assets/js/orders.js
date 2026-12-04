@@ -25,11 +25,11 @@
 
     function statusInfo(status) {
         return {
-            new: ['Нове', 'primary'],
+            new: ['Нове', 'warning'],
             accepted: ['Прийняте', 'info'],
             shipped: ['Відвантажене', 'success'],
-            cancelled: ['Скасоване', 'secondary']
-        }[status] || [status, 'secondary'];
+            cancelled: ['Скасоване', 'neutral']
+        }[status] || [status, 'neutral'];
     }
 
     async function request(url, options = {}) {
@@ -80,6 +80,7 @@
             contact.className = 'mt-2 mb-0';
             contact.textContent = `Контакт: ${data.item.customer_email}${data.item.customer_phone ? `, ${data.item.customer_phone}` : ''}`;
             cell.append(contact);
+            cell.dataset.label = 'Деталі';
             if (data.item.note) {
                 const note = document.createElement('p');
                 note.className = 'mt-2 mb-0 text-muted';
@@ -124,22 +125,24 @@
 
             for (const order of data.items) {
                 const row = document.createElement('tr');
-                cell(row, order.order_number);
-                cell(row, order.created_at);
-                cell(row, order.customer_name);
+                cell(row, order.order_number).dataset.label = 'Номер';
+                cell(row, order.created_at).dataset.label = 'Дата';
+                cell(row, order.customer_name).dataset.label = 'Замовник';
                 const status = statusInfo(order.status);
                 const statusCell = document.createElement('td');
                 const badge = document.createElement('span');
-                badge.className = `badge text-bg-${status[1]}`;
+                badge.className = `status-badge status-${status[1]}`;
                 badge.textContent = status[0];
+                statusCell.dataset.label = 'Статус';
                 statusCell.append(badge);
                 row.append(statusCell);
-                cell(row, String(order.item_count));
-                cell(row, money(order.total));
-                cell(row, order.shipment_document_id ? `#${order.shipment_document_id}` : '—');
+                cell(row, String(order.item_count)).dataset.label = 'Позицій';
+                cell(row, money(order.total)).dataset.label = 'Сума';
+                cell(row, order.shipment_document_id ? `#${order.shipment_document_id}` : '—')
+                    .dataset.label = 'Видаткова накладна';
 
                 const actions = document.createElement('td');
-                actions.className = 'text-nowrap';
+                actions.dataset.label = 'Дії';
                 const detailsButton = actionButton('Деталі', 'outline-secondary', () =>
                     showDetails(order.id, row, detailsButton)
                 );

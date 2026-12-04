@@ -3,7 +3,7 @@
 $pageTitle = 'Головна — система складу';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="p-4 p-md-5 bg-light rounded-3">
+<section class="home-hero p-4 p-md-5">
     <h1 class="display-6">Система обліку складу</h1>
     <p class="lead mb-0">
         Базова сторінка проєкту автоматизованого обліку товарів і складських операцій.

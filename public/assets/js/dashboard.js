@@ -31,14 +31,15 @@
 
         for (const item of items) {
             const row = document.createElement('tr');
-            for (const value of [
-                `${item.name} (${item.unit})`,
-                item.barcode,
-                formatQuantity(item.quantity),
-                formatQuantity(item.min_stock)
+            for (const [value, label] of [
+                [`${item.name} (${item.unit})`, 'Товар'],
+                [item.barcode, 'Штрихкод'],
+                [formatQuantity(item.quantity), 'Залишок'],
+                [formatQuantity(item.min_stock), 'Мінімальний залишок']
             ]) {
                 const cell = document.createElement('td');
                 cell.textContent = value;
+                cell.dataset.label = label;
                 row.append(cell);
             }
             lowStockList.append(row);
@@ -58,13 +59,14 @@
                 datasets: [{
                     label: 'Залишок',
                     data: categoryItems.map((item) => Number(item.quantity)),
-                    backgroundColor: '#0d6efd'
+                    backgroundColor: '#C2410C',
+                    borderColor: '#9A3412'
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true } }
+                scales: { y: { beginAtZero: true, grid: { color: '#D3D8DC' }, ticks: { color: '#454C54' } } }
             }
         });
 
@@ -76,15 +78,15 @@
                     {
                         label: 'Прихід',
                         data: data.movements.map((item) => Number(item.receipt)),
-                        borderColor: '#198754',
-                        backgroundColor: '#198754',
+                        borderColor: '#2F6F4F',
+                        backgroundColor: '#2F6F4F',
                         tension: 0.2
                     },
                     {
                         label: 'Видаток',
                         data: data.movements.map((item) => Number(item.issue)),
-                        borderColor: '#dc3545',
-                        backgroundColor: '#dc3545',
+                        borderColor: '#A32A2A',
+                        backgroundColor: '#A32A2A',
                         tension: 0.2
                     }
                 ]
@@ -92,7 +94,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true } }
+                scales: { y: { beginAtZero: true, grid: { color: '#D3D8DC' }, ticks: { color: '#454C54' } } }
             }
         });
 
@@ -103,14 +105,15 @@
                 datasets: [{
                     label: 'Видаток за 30 днів',
                     data: data.top_products.map((item) => Number(item.quantity)),
-                    backgroundColor: '#6f42c1'
+                    backgroundColor: '#6B747D',
+                    borderColor: '#454C54'
                 }]
             },
             options: {
                 indexAxis: 'y',
                 responsive: true,
                 maintainAspectRatio: false,
-                scales: { x: { beginAtZero: true } }
+                scales: { x: { beginAtZero: true, grid: { color: '#D3D8DC' }, ticks: { color: '#454C54' } } }
             }
         });
     }
@@ -124,6 +127,18 @@
             if (!response.ok) throw new Error(data.error || 'Не вдалося завантажити дашборд.');
 
             period.textContent = `Період руху: ${data.period.from} — ${data.period.to}`;
+            const stockTotal = data.stock_by_category.reduce(
+                (total, item) => total + Number(item.quantity),
+                0
+            );
+            const movementTotals = data.movements.reduce((totals, item) => ({
+                receipt: totals.receipt + Number(item.receipt),
+                issue: totals.issue + Number(item.issue)
+            }), { receipt: 0, issue: 0 });
+            document.querySelector('#dashboard-stock-total').textContent = formatQuantity(stockTotal);
+            document.querySelector('#dashboard-receipt-total').textContent = formatQuantity(movementTotals.receipt);
+            document.querySelector('#dashboard-issue-total').textContent = formatQuantity(movementTotals.issue);
+            document.querySelector('#dashboard-low-stock-total').textContent = formatQuantity(data.low_stock.length);
             renderLowStock(data.low_stock);
             createCharts(data);
         } catch (error) {

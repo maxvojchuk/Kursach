@@ -27,9 +27,10 @@
         return data;
     }
 
-    function addCell(row, value) {
+    function addCell(row, value, label) {
         const cell = document.createElement('td');
         cell.textContent = value === null || value === undefined || value === '' ? '—' : String(value);
+        if (label) cell.dataset.label = label;
         row.append(cell);
         return cell;
     }
@@ -49,10 +50,11 @@
         usersList.replaceChildren();
         for (const user of data.users) {
             const row = document.createElement('tr');
-            addCell(row, user.name);
-            addCell(row, user.email);
+            addCell(row, user.name, 'Користувач');
+            addCell(row, user.email, 'Email');
 
             const roleCell = document.createElement('td');
+            roleCell.dataset.label = 'Роль';
             const roleSelect = document.createElement('select');
             roleSelect.className = 'form-select';
             roleSelect.setAttribute('aria-label', `Роль користувача ${user.email}`);
@@ -67,6 +69,7 @@
             row.append(roleCell);
 
             const activeCell = document.createElement('td');
+            activeCell.dataset.label = 'Стан';
             const activeLabel = document.createElement('label');
             activeLabel.className = 'form-check';
             const active = document.createElement('input');
@@ -78,8 +81,9 @@
             activeCell.append(activeLabel);
             row.append(activeCell);
 
-            addCell(row, user.created_at);
+            addCell(row, user.created_at, 'Створено');
             const actionCell = document.createElement('td');
+            actionCell.dataset.label = 'Дія';
             const save = document.createElement('button');
             save.className = 'btn btn-sm btn-primary';
             save.type = 'button';
@@ -123,13 +127,13 @@
         auditList.replaceChildren();
         for (const item of data.items) {
             const row = document.createElement('tr');
-            addCell(row, item.created_at);
-            addCell(row, item.user_name);
-            addCell(row, item.action);
-            addCell(row, item.entity_type);
-            addCell(row, item.entity_id);
-            addCell(row, item.details);
-            addCell(row, item.ip_address);
+            addCell(row, item.created_at, 'Дата');
+            addCell(row, item.user_name, 'Користувач');
+            addCell(row, item.action, 'Дія');
+            addCell(row, item.entity_type, 'Об’єкт');
+            addCell(row, item.entity_id, 'ID');
+            addCell(row, item.details, 'Деталі');
+            addCell(row, item.ip_address, 'IP');
             auditList.append(row);
         }
         if (data.items.length === 0) showEmptyRow(auditList, 'Записів журналу поки немає.', 7);
@@ -161,10 +165,11 @@
         backupsList.replaceChildren();
         for (const backup of data.items) {
             const row = document.createElement('tr');
-            addCell(row, backup.filename);
-            addCell(row, backup.created_at);
-            addCell(row, formatBytes(backup.size_bytes));
+            addCell(row, backup.filename, 'Файл');
+            addCell(row, backup.created_at, 'Створено');
+            addCell(row, formatBytes(backup.size_bytes), 'Розмір');
             const actionCell = document.createElement('td');
+            actionCell.dataset.label = 'Дія';
             const download = document.createElement('a');
             download.className = 'btn btn-sm btn-outline-primary';
             download.href = `admin_backup_download.php?filename=${encodeURIComponent(backup.filename)}`;
